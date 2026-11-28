@@ -74,32 +74,75 @@ static void collectDebugInfoFromInstructions(const Function &F,
     DIFinder.processInstruction(*M, I);
 }
 
-// Create a predicate that matches the metadata that should be identity mapped
-// during function cloning.
-static MetadataPredicate
-createIdentityMDPredicate(const Function &F, CloneFunctionChangeType Changes) {
-  if (Changes >= CloneFunctionChangeType::DifferentModule)
-    return [](const Metadata *MD) { return false; };
+struct IdentityMDPredicate {
+  const DISubprogram *SPClonedWithinModule;
+  IdentityMDPredicate(const DISubprogram *SPClonedWithinModule)
+      : SPClonedWithinModule(SPClonedWithinModule) {}
 
-  DISubprogram *SPClonedWithinModule = F.getSubprogram();
-
-  // Don't clone inlined subprograms.
-  auto ShouldKeep = [SPClonedWithinModule](const DISubprogram *SP) -> bool {
+  bool shouldKeepDefinitionSubprogram(const DISubprogram *SP) const {
+    // Don't clone inlined subprograms.
     return SP != SPClonedWithinModule;
-  };
+  }
 
-  return [=](const Metadata *MD) {
+  bool shouldKeepDeclarationSubprogram(const DISubprogram *SP) const {
+    // Verifier does not prohibit attaching a declaration DISubprogram to a
+    // Function. The same checks applied to definitions are applied to
+    // declarations.
+    if (!shouldKeepDefinitionSubprogram(SP))
+      return false;
+    // If a declaration is a type member, it may be listed in the type's
+    // elements: field. It should be cloned with its parent type, to preserve
+    // proper scoping of type's elements.
+    // TODO: tests.
+    if (auto *Type = dyn_cast_or_null<DIType>(SP->getScope()))
+      return shouldKeepType(Type);
+    return true;
+  }
+
+  bool shouldKeepSubprogram(const DISubprogram *SP) const {
+    return SP->isDefinition() ? shouldKeepDefinitionSubprogram(SP)
+                              : shouldKeepDeclarationSubprogram(SP);
+  }
+
+  bool shouldKeepLocalScope(const DILocalScope *LScope) const {
+    // If a subprogram isn't going to be cloned skip its lexical blocks as well.
+    return shouldKeepSubprogram(LScope->getSubprogram());
+  }
+
+  bool shouldKeepType(const DIType *Type) const {
+    // No need to clone types if subprograms are not cloned.
+    if (SPClonedWithinModule == nullptr)
+      return true;
+
+    // Traverse the scope chain. If a type is cloned, clone other types in its scope.
+    // Avoid cloning other types (scopes).
+    while (Type) {
+      DIScope *TypeScope = Type->getScope();
+      if (!TypeScope) {
+        // Scopeless types may be derived from local types (e.g. pointers to
+        // local types). They may need cloning.
+        return !isa<DIDerivedType>(Type);
+      }
+      // Clone types that are local to subprograms being cloned.
+      if (auto *LScope = dyn_cast<DILocalScope>(TypeScope))
+        return shouldKeepLocalScope(LScope);
+      Type = dyn_cast<DIType>(TypeScope);
+    }
+    return true;
+  }
+
+  bool operator()(const Metadata *MD) const {
     // Avoid cloning compile units.
     if (isa<DICompileUnit>(MD))
       return true;
 
     // Avoid cloning local variables of subprograms that won't be cloned.
     if (auto *DV = dyn_cast<DILocalVariable>(MD))
-      MD = DV->getScope();
+      return shouldKeepLocalScope(DV->getScope());
 
     // If a subprogram isn't going to be cloned skip its lexical blocks as well.
     if (auto *LScope = dyn_cast<DILocalScope>(MD))
-      return ShouldKeep(LScope->getSubprogram());
+      return shouldKeepLocalScope(LScope);
 
     // DIGlobalVariableExpression representing static local variable may be
     // encountered in DISubprogram's retainedNodes list. Do not remap it, and
@@ -107,29 +150,20 @@ createIdentityMDPredicate(const Function &F, CloneFunctionChangeType Changes) {
     if (isa<DIGlobalVariableExpression>(MD))
       return true;
 
-    // Clone types that are local to subprograms being cloned.
-    // Avoid cloning other types.
-    auto *Type = dyn_cast<DIType>(MD);
-    if (!Type)
-      return false;
+    if (auto *Type = dyn_cast<DIType>(MD))
+      return shouldKeepType(Type);
+    return false;
+  }
+};
 
-    // No need to clone types if subprograms are not cloned.
-    if (SPClonedWithinModule == nullptr)
-      return true;
+// Create a predicate that matches the metadata that should be identity mapped
+// during function cloning.
+static MetadataPredicate
+createIdentityMDPredicate(const Function &F, CloneFunctionChangeType Changes) {
+  if (Changes >= CloneFunctionChangeType::DifferentModule)
+    return [](const Metadata *MD) { return false; };
 
-    while (Type) {
-      DIScope *TypeScope = Type->getScope();
-      if (!TypeScope) {
-        // Scopeless types may be derived from local types (e.g. pointers to local
-        // types). They may need cloning.
-        return !isa<DIDerivedType>(Type);
-      }
-      if (auto *LScope = dyn_cast<DILocalScope>(TypeScope))
-        return ShouldKeep(LScope->getSubprogram());
-      Type = dyn_cast<DIType>(TypeScope);
-    }
-    return true;
-  };
+  return IdentityMDPredicate(F.getSubprogram());
 }
 
 /// See comments in Cloning.h.
