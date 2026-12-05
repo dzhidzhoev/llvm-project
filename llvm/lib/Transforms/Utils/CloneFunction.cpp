@@ -93,7 +93,6 @@ struct IdentityMDPredicate {
     // If a declaration is a type member, it may be listed in the type's
     // elements: field. It should be cloned with its parent type, to preserve
     // proper scoping of type's elements.
-    // TODO: tests.
     if (auto *Type = dyn_cast_or_null<DIType>(SP->getScope()))
       return shouldKeepType(Type);
     return true;
