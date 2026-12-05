@@ -127,7 +127,6 @@
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
-; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3fooi(i32 noundef %x) #0 !dbg !7 {
 entry:
   %x.addr = alloca i32, align 4
@@ -137,14 +136,12 @@ entry:
   ret void
 }
 
-; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3barv() #0 !dbg !68 {
 entry:
   call void @_Z3fooi(i32 noundef 0), !dbg !69
   ret void
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #1 align 2 !dbg !70 {
 entry:
   ret void
