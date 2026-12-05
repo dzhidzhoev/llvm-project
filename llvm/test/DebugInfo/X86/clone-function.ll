@@ -136,14 +136,12 @@ target triple = "x86_64-unknown-linux-gnu"
 %"struct.foo(int)::LocalType::NestedType" = type { %"struct.foo(int)::LocalType::NestedType::InnerType" }
 %"struct.foo(int)::LocalType::NestedType::InnerType" = type { i32 }
 
-@_ZTVZ3fooiE9LocalType = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIZ3fooiE9LocalType, ptr @_ZZ3fooiEN9LocalType6base_fEv, ptr @_ZZ3fooiEN9LocalTypeD2Ev, ptr @_ZZ3fooiEN9LocalTypeD0Ev] }, align 8, !dbg !0
 @_ZTIZ3fooiE9LocalType = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (i8, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 16), ptr @_ZTSZ3fooiE9LocalType, ptr @_ZTIZ3fooiE4Base }, align 8
 @_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
 @_ZTSZ3fooiE9LocalType = internal constant [18 x i8] c"Z3fooiE9LocalType\00", align 1
 @_ZTIZ3fooiE4Base = internal constant { ptr, ptr } { ptr getelementptr inbounds (i8, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 16), ptr @_ZTSZ3fooiE4Base }, align 8
 @_ZTVN10__cxxabiv117__class_type_infoE = external global [0 x ptr]
 @_ZTSZ3fooiE4Base = internal constant [13 x i8] c"Z3fooiE4Base\00", align 1
-@_ZTVZ3fooiE4Base = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIZ3fooiE4Base, ptr @__cxa_pure_virtual, ptr @_ZZ3fooiEN4BaseD2Ev, ptr @_ZZ3fooiEN4BaseD0Ev] }, align 8, !dbg !5
 
 define dso_local void @_Z1fv() #0 !dbg !59 {
 entry:
@@ -159,96 +157,20 @@ entry:
   ret void, !dbg !88
 }
 
-define internal void @_ZZ3fooiEN9LocalTypeC2Ev(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !89 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !92, !DIExpression(), !94)
-  %this1 = load ptr, ptr %this.addr, align 8
-  call void @_ZZ3fooiEN4BaseC2Ev(ptr noundef nonnull align 8 dereferenceable(8) %this1) #6, !dbg !95
-  store ptr getelementptr inbounds inrange(-16, 24) (i8, ptr @_ZTVZ3fooiE9LocalType, i64 16), ptr %this1, align 8, !dbg !95
-  %sn = getelementptr inbounds nuw %struct.LocalType, ptr %this1, i32 0, i32 1, !dbg !95
-  ret void, !dbg !95
-}
-
 define dso_local void @_Z3barv() #2 !dbg !96 {
 entry:
   call void @_Z3fooi(i32 noundef 0), !dbg !97
   ret void, !dbg !98
 }
 
-define internal void @_ZZ3fooiEN4BaseC2Ev(ptr noundef nonnull align 8 dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !99 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !101, !DIExpression(), !103)
-  %this1 = load ptr, ptr %this.addr, align 8
-  store ptr getelementptr inbounds inrange(-16, 24) (i8, ptr @_ZTVZ3fooiE4Base, i64 16), ptr %this1, align 8, !dbg !104
-  ret void, !dbg !104
-}
-
 define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !105 {
 entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !106, !DIExpression(), !107)
-  %this1 = load ptr, ptr %this.addr, align 8
   ret void, !dbg !108
 }
-
-define internal void @_ZZ3fooiEN9LocalTypeD2Ev(ptr noundef nonnull align 8 dead_on_return(12) dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !109 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !111, !DIExpression(), !112)
-  %this1 = load ptr, ptr %this.addr, align 8
-  call void @_ZZ3fooiEN4BaseD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %this1) #6, !dbg !113
-  ret void, !dbg !115
-}
-
-define internal void @_ZZ3fooiEN9LocalTypeD0Ev(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !116 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !117, !DIExpression(), !118)
-  %this1 = load ptr, ptr %this.addr, align 8
-  call void @_ZZ3fooiEN9LocalTypeD2Ev(ptr noundef nonnull align 8 dead_on_return(12) dereferenceable(12) %this1) #6, !dbg !119
-  call void @_ZdlPvm(ptr allocptr noundef %this1, i64 noundef 16) #7, !dbg !119
-  ret void, !dbg !119
-}
-
-declare void @__cxa_pure_virtual() unnamed_addr
-
-define internal void @_ZZ3fooiEN4BaseD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !120 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !121, !DIExpression(), !122)
-  %this1 = load ptr, ptr %this.addr, align 8
-  ret void, !dbg !123
-}
-
-define internal void @_ZZ3fooiEN4BaseD0Ev(ptr noundef nonnull align 8 dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !124 {
-entry:
-  %this.addr = alloca ptr, align 8
-  store ptr %this, ptr %this.addr, align 8
-    #dbg_declare(ptr %this.addr, !125, !DIExpression(), !126)
-  %this1 = load ptr, ptr %this.addr, align 8
-  call void @llvm.trap(), !dbg !127
-  unreachable, !dbg !127
-}
-
-declare void @llvm.trap() #4
-
-declare void @_ZdlPvm(ptr allocptr noundef, i64 noundef) #5
 
 attributes #0 = { alwaysinline mustprogress uwtable }
 attributes #2 = { mustprogress noinline optnone uwtable }
 attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #4 = { cold noreturn nounwind memory(inaccessiblemem: write) }
-attributes #5 = { nobuiltin nounwind "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #6 = { nounwind }
-attributes #7 = { builtin nounwind allockind("free") "alloc-family"="_Znwm" }
 
 !llvm.dbg.cu = !{!2}
 !llvm.module.flags = !{!51, !52, !53, !54, !55, !56, !57}
