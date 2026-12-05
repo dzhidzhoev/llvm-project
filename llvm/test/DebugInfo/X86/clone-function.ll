@@ -138,14 +138,14 @@ entry:
 }
 
 ; Function Attrs: mustprogress noinline optnone uwtable
-define dso_local void @_Z3barv() #0 !dbg !69 {
+define dso_local void @_Z3barv() #0 !dbg !68 {
 entry:
-  call void @_Z3fooi(i32 noundef 0), !dbg !70
+  call void @_Z3fooi(i32 noundef 0), !dbg !69
   ret void
 }
 
 ; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
-define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #1 align 2 !dbg !72 {
+define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #1 align 2 !dbg !70 {
 entry:
   ret void
 }
@@ -225,9 +225,6 @@ attributes #1 = { likely_module_local mustprogress noinline nounwind optnone uwt
 !65 = distinct !DILocation(line: 7, column: 5, scope: !52, inlinedAt: !66)
 !66 = distinct !DILocation(line: 12, column: 3, scope: !7)
 !67 = distinct !DILocation(line: 8, column: 9, scope: !52, inlinedAt: !66)
-!68 = !DILocation(line: 32, column: 1, scope: !7)
-!69 = distinct !DISubprogram(name: "bar", linkageName: "_Z3barv", scope: !8, file: !8, line: 33, type: !53, scopeLine: 33, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !0)
-!70 = !DILocation(line: 33, column: 14, scope: !69)
-!71 = !DILocation(line: 33, column: 22, scope: !69)
-!72 = distinct !DISubprogram(name: "base_f", linkageName: "_ZZ3fooiEN9LocalType6base_fEv", scope: !13, file: !8, line: 29, type: !44, scopeLine: 29, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !0, declaration: !47, retainedNodes: !2)
-!73 = !DILocation(line: 29, column: 29, scope: !72)
+!68 = distinct !DISubprogram(name: "bar", linkageName: "_Z3barv", scope: !8, file: !8, line: 33, type: !53, scopeLine: 33, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !0)
+!69 = !DILocation(line: 33, column: 14, scope: !68)
+!70 = distinct !DISubprogram(name: "base_f", linkageName: "_ZZ3fooiEN9LocalType6base_fEv", scope: !13, file: !8, line: 29, type: !44, scopeLine: 29, flags: DIFlagPrototyped, spFlags: DISPFlagLocalToUnit | DISPFlagDefinition, unit: !0, declaration: !47, retainedNodes: !2)
