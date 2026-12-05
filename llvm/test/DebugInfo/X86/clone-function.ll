@@ -149,7 +149,7 @@ entry:
 
 attributes #0 = { alwaysinline mustprogress uwtable }
 attributes #2 = { mustprogress noinline optnone uwtable }
-attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable }
 
 !llvm.dbg.cu = !{!2}
 !llvm.module.flags = !{!51, !52, !53, !54, !55, !56, !57}
