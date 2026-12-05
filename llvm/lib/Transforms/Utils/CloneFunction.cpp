@@ -74,9 +74,9 @@ static void collectDebugInfoFromInstructions(const Function &F,
     DIFinder.processInstruction(*M, I);
 }
 
-struct IdentityMDPredicate {
+struct GlobalChangesIdentityPredicate {
   const DISubprogram *SPClonedWithinModule;
-  IdentityMDPredicate(const DISubprogram *SPClonedWithinModule)
+  GlobalChangesIdentityPredicate(const DISubprogram *SPClonedWithinModule)
       : SPClonedWithinModule(SPClonedWithinModule) {}
 
   bool shouldKeepDefinitionSubprogram(const DISubprogram *SP) const {
@@ -113,7 +113,7 @@ struct IdentityMDPredicate {
     if (SPClonedWithinModule == nullptr)
       return true;
 
-    // Traverse the scope chain. If a type is cloned, clone other types in its scope.
+    // Traverse the scope chain. If a type is cloned, clone types within its scope.
     // Avoid cloning other types (scopes).
     while (Type) {
       DIScope *TypeScope = Type->getScope();
@@ -162,7 +162,7 @@ createIdentityMDPredicate(const Function &F, CloneFunctionChangeType Changes) {
   if (Changes >= CloneFunctionChangeType::DifferentModule)
     return [](const Metadata *MD) { return false; };
 
-  return IdentityMDPredicate(F.getSubprogram());
+  return GlobalChangesIdentityPredicate(F.getSubprogram());
 }
 
 /// See comments in Cloning.h.
