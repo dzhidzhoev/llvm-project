@@ -54,12 +54,14 @@
 ; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR]],
 ; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP]],
 ; CHECK:    #dbg_declare(ptr %sl, ![[SL_ORIG:[0-9]+]],
+; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_ORIG:[0-9]+]],
 
 ; Cloned function:
 ; CHECK: define {{.*}} void @_Z3fooi.specialized.1({{.*}} !dbg ![[FOO_SP_COPY:[0-9]+]]
 ; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR]],
 ; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP]],
 ; CHECK:    #dbg_declare(ptr %sl, ![[SL_COPY:[0-9]+]],
+; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_COPY:[0-9]+]],
 
 ; Inlined function type should not be cloned, as well as type elements.
 ; CHECK-DAG: ![[F_SP]] = distinct !DISubprogram(name: "f", {{.*}}, retainedNodes: ![[F_SP_RN:[0-9]+]])
@@ -123,6 +125,13 @@
 ; CHECK-DAG: ![[BASE_F_ORIG]] = !DISubprogram(name: "base_f", scope: ![[LOCAL_TYPE_ORIG]]
 ; CHECK-DAG: ![[BASE_F_COPY]] = !DISubprogram(name: "base_f", scope: ![[LOCAL_TYPE_COPY]]
 ; CHECK-DAG: ![[BASE_F_DEF:[0-9]+]] = distinct !DISubprogram(name: "base_f", {{.*}}, scope: ![[LOCAL_TYPE_ORIG]],{{.*}}DISPFlagDefinition
+
+; Derived type which base type is cloned (pointer to LocalType::NestedType)
+; should be cloned too (even though it is scopeless).
+; CHECK-DAG: ![[PTR_TO_CLONED_ORIG]] = !DILocalVariable(name: "ptr_to_cloned", scope: ![[FOO_SP_ORIG]], {{.*}}, type: ![[PTR_TYPE_ORIG:[0-9]+]])
+; CHECK-DAG: ![[PTR_TO_CLONED_COPY]] = !DILocalVariable(name: "ptr_to_cloned", scope: ![[FOO_SP_COPY]], {{.*}}, type: ![[PTR_TYPE_COPY:[0-9]+]])
+; CHECK-DAG: ![[PTR_TYPE_ORIG]] = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: ![[NESTED_TYPE_ORIG]],
+; CHECK-DAG: ![[PTR_TYPE_COPY]] = !DIDerivedType(tag: DW_TAG_pointer_type, baseType: ![[NESTED_TYPE_COPY]],
 
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
