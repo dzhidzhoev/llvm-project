@@ -108,6 +108,15 @@
 ; CHECK-DAG: ![[SI_ORIG]] = !DIDerivedType(tag: DW_TAG_member, name: "si", scope: ![[NESTED_TYPE_ORIG]], {{.*}}, baseType: ![[INNER_TYPE_ORIG:[0-9]+]],
 ; CHECK-DAG: ![[SI_COPY]] = !DIDerivedType(tag: DW_TAG_member, name: "si", scope: ![[NESTED_TYPE_COPY]], {{.*}}, baseType: ![[INNER_TYPE_COPY:[0-9]+]],
 
+; CHECK-DAG: ![[INNER_TYPE_ORIG]] = distinct !DICompositeType({{.*}}, name: "InnerType", scope: ![[NESTED_TYPE_ORIG]], {{.*}}, elements: ![[INNER_TYPE_ELTS_ORIG:[0-9]+]])
+; CHECK-DAG: ![[INNER_TYPE_COPY]] = distinct !DICompositeType({{.*}}, name: "InnerType", scope: ![[NESTED_TYPE_COPY]], {{.*}}, elements: ![[INNER_TYPE_ELTS_COPY:[0-9]+]])
+; CHECK-DAG: ![[INNER_TYPE_ELTS_ORIG]] = !{![[Z_ORIG:[0-9]+]], ![[INNER_F_ORIG:[0-9]+]]}
+; CHECK-DAG: ![[INNER_TYPE_ELTS_COPY]] = !{![[Z_COPY:[0-9]+]], ![[INNER_F_COPY:[0-9]+]]}
+; CHECK-DAG: ![[INNER_F_ORIG]] = !DISubprogram(name: "inner_f", scope: ![[INNER_TYPE_ORIG]],
+; CHECK-DAG: ![[INNER_F_COPY]] = !DISubprogram(name: "inner_f", scope: ![[INNER_TYPE_COPY]],
+; CHECK-DAG: ![[Z_ORIG]] = !DIDerivedType(tag: DW_TAG_member, name: "z", scope: ![[INNER_TYPE_ORIG]],
+; CHECK-DAG: ![[Z_COPY]] = !DIDerivedType(tag: DW_TAG_member, name: "z", scope: ![[INNER_TYPE_COPY]],
+
 ; LocalType::base_f() declaration should be cloned, while only single
 ; definition exists (--implicit-check-not checks for possible extra
 ; definitions).
