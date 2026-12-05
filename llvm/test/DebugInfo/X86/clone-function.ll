@@ -130,19 +130,6 @@
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
 
-%struct.Keep = type { i32 }
-%struct.LocalType = type <{ %struct.Base, %"struct.foo(int)::LocalType::NestedType", [4 x i8] }>
-%struct.Base = type { ptr }
-%"struct.foo(int)::LocalType::NestedType" = type { %"struct.foo(int)::LocalType::NestedType::InnerType" }
-%"struct.foo(int)::LocalType::NestedType::InnerType" = type { i32 }
-
-@_ZTIZ3fooiE9LocalType = internal constant { ptr, ptr, ptr } { ptr getelementptr inbounds (i8, ptr @_ZTVN10__cxxabiv120__si_class_type_infoE, i64 16), ptr @_ZTSZ3fooiE9LocalType, ptr @_ZTIZ3fooiE4Base }, align 8
-@_ZTVN10__cxxabiv120__si_class_type_infoE = external global [0 x ptr]
-@_ZTSZ3fooiE9LocalType = internal constant [18 x i8] c"Z3fooiE9LocalType\00", align 1
-@_ZTIZ3fooiE4Base = internal constant { ptr, ptr } { ptr getelementptr inbounds (i8, ptr @_ZTVN10__cxxabiv117__class_type_infoE, i64 16), ptr @_ZTSZ3fooiE4Base }, align 8
-@_ZTVN10__cxxabiv117__class_type_infoE = external global [0 x ptr]
-@_ZTSZ3fooiE4Base = internal constant [13 x i8] c"Z3fooiE4Base\00", align 1
-
 define dso_local void @_Z1fv() #0 !dbg !59 {
 entry:
   ret void
