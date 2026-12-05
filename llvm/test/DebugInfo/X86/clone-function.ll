@@ -51,15 +51,11 @@
 ; CHECK: define {{.*}} void @_Z3fooi({{.*}} !dbg ![[FOO_SP_ORIG:[0-9]+]]
 ; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR:[0-9]+]],
 ; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP:[0-9]+]],
-; CHECK:    #dbg_declare(ptr %sl, ![[SL_ORIG:[0-9]+]],
-; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_ORIG:[0-9]+]],
 
 ; Cloned function:
 ; CHECK: define {{.*}} void @_Z3fooi.specialized.1({{.*}} !dbg ![[FOO_SP_COPY:[0-9]+]]
 ; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR]],
 ; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP]],
-; CHECK:    #dbg_declare(ptr %sl, ![[SL_COPY:[0-9]+]],
-; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_COPY:[0-9]+]],
 
 ; Inlined subprogram type should not be cloned, as well as type elements.
 ; CHECK-DAG: ![[F_SP]] = distinct !DISubprogram(name: "f", {{.*}}, retainedNodes: ![[F_SP_RN:[0-9]+]])
@@ -78,11 +74,11 @@
 
 ; Original function DISubprogram:
 ; CHECK-DAG: ![[FOO_SP_ORIG]] = distinct !DISubprogram(name: "foo", {{.*}}, retainedNodes: ![[FOO_SP_RN_ORIG:[0-9]+]])
-; CHECK-DAG: ![[FOO_SP_RN_ORIG]] = !{![[LOCAL_TYPE_ORIG:[0-9]+]],
+; CHECK-DAG: ![[FOO_SP_RN_ORIG]] = !{![[LOCAL_TYPE_ORIG:[0-9]+]], {{.*}}, ![[SL_ORIG:[0-9]+]], ![[PTR_TO_CLONED_ORIG:[0-9]+]]}
 
 ; Cloned function DISubprogram:
 ; CHECK-DAG: ![[FOO_SP_COPY]] = distinct !DISubprogram(name: "foo", {{.*}}, retainedNodes: ![[FOO_SP_RN_COPY:[0-9]+]])
-; CHECK-DAG: ![[FOO_SP_RN_COPY]] = !{![[LOCAL_TYPE_COPY:[0-9]+]],
+; CHECK-DAG: ![[FOO_SP_RN_COPY]] = !{![[LOCAL_TYPE_COPY:[0-9]+]], {{.*}}, ![[SL_COPY:[0-9]+]], ![[PTR_TO_CLONED_COPY:[0-9]+]]}
 
 ; Local type declaration should be cloned along with its member function and
 ; variable elements, transitively:
@@ -156,18 +152,10 @@ entry:
 
 define dso_local void @_Z3fooi(i32 noundef %x) #2 !dbg !11 {
 entry:
-  %ptr_to_keep.i = alloca ptr, align 8
   %x.addr = alloca i32, align 4
-  %sl = alloca %struct.LocalType, align 8
-  %ptr_to_cloned = alloca ptr, align 8
   store i32 %x, ptr %x.addr, align 4
-    #dbg_declare(ptr %x.addr, !77, !DIExpression(), !78)
     #dbg_declare(ptr poison, !70, !DIExpression(), !79)
-    #dbg_declare(ptr %ptr_to_keep.i, !72, !DIExpression(), !81)
-  store ptr null, ptr %ptr_to_keep.i, align 8, !dbg !81
-    #dbg_declare(ptr %sl, !83, !DIExpression(), !84)
-  call void @_ZZ3fooiEN9LocalTypeC2Ev(ptr noundef nonnull align 8 dereferenceable(12) %sl) #6, !dbg !84
-    #dbg_declare(ptr %ptr_to_cloned, !85, !DIExpression(), !87)
+    #dbg_declare(ptr poison, !72, !DIExpression(), !81)
   ret void, !dbg !88
 }
 
@@ -255,7 +243,7 @@ declare void @llvm.trap() #4
 declare void @_ZdlPvm(ptr allocptr noundef, i64 noundef) #5
 
 attributes #0 = { alwaysinline mustprogress uwtable }
-attributes #2 = { mustprogress noinline optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #2 = { mustprogress noinline optnone uwtable }
 attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { cold noreturn nounwind memory(inaccessiblemem: write) }
 attributes #5 = { nobuiltin nounwind "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
@@ -281,7 +269,7 @@ attributes #7 = { builtin nounwind allockind("free") "alloc-family"="_Znwm" }
 !12 = !DISubroutineType(types: !13)
 !13 = !{null, !14}
 !14 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
-!15 = !{!16, !10}
+!15 = !{!16, !10, !83, !85}
 !16 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "LocalType", scope: !11, file: !7, line: 17, size: 128, flags: DIFlagTypePassByReference | DIFlagNonTrivial, elements: !17, vtableHolder: !10)
 !17 = !{!18, !19, !34, !38}
 !18 = !DIDerivedType(tag: DW_TAG_inheritance, scope: !16, baseType: !10, extraData: i32 0)
