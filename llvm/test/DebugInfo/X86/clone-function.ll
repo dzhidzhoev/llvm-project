@@ -149,13 +149,11 @@ target triple = "x86_64-unknown-linux-gnu"
 @_ZTSZ3fooiE4Base = internal constant [13 x i8] c"Z3fooiE4Base\00", align 1
 @_ZTVZ3fooiE4Base = internal constant { [5 x ptr] } { [5 x ptr] [ptr null, ptr @_ZTIZ3fooiE4Base, ptr @__cxa_pure_virtual, ptr @_ZZ3fooiEN4BaseD2Ev, ptr @_ZZ3fooiEN4BaseD0Ev] }, align 8, !dbg !5
 
-; Function Attrs: alwaysinline mustprogress uwtable
 define dso_local void @_Z1fv() #0 !dbg !59 {
 entry:
   ret void
 }
 
-; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3fooi(i32 noundef %x) #2 !dbg !11 {
 entry:
   %ptr_to_keep.i = alloca ptr, align 8
@@ -173,7 +171,6 @@ entry:
   ret void, !dbg !88
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalTypeC2Ev(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !89 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -186,14 +183,12 @@ entry:
   ret void, !dbg !95
 }
 
-; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3barv() #2 !dbg !96 {
 entry:
   call void @_Z3fooi(i32 noundef 0), !dbg !97
   ret void, !dbg !98
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN4BaseC2Ev(ptr noundef nonnull align 8 dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !99 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -204,7 +199,6 @@ entry:
   ret void, !dbg !104
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !105 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -214,7 +208,6 @@ entry:
   ret void, !dbg !108
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalTypeD2Ev(ptr noundef nonnull align 8 dead_on_return(12) dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !109 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -225,7 +218,6 @@ entry:
   ret void, !dbg !115
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalTypeD0Ev(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #3 align 2 !dbg !116 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -239,7 +231,6 @@ entry:
 
 declare void @__cxa_pure_virtual() unnamed_addr
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN4BaseD2Ev(ptr noundef nonnull align 8 dead_on_return(8) dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !120 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -249,7 +240,6 @@ entry:
   ret void, !dbg !123
 }
 
-; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN4BaseD0Ev(ptr noundef nonnull align 8 dereferenceable(8) %this) unnamed_addr #3 align 2 !dbg !124 {
 entry:
   %this.addr = alloca ptr, align 8
@@ -260,10 +250,8 @@ entry:
   unreachable, !dbg !127
 }
 
-; Function Attrs: cold noreturn nounwind memory(inaccessiblemem: write)
 declare void @llvm.trap() #4
 
-; Function Attrs: nobuiltin nounwind
 declare void @_ZdlPvm(ptr allocptr noundef, i64 noundef) #5
 
 attributes #0 = { alwaysinline mustprogress uwtable }
