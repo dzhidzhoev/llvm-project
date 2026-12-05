@@ -158,7 +158,7 @@ attributes #1 = { likely_module_local mustprogress noinline nounwind optnone uwt
 !llvm.ident = !{!6}
 
 !0 = distinct !DICompileUnit(language: DW_LANG_C_plus_plus_14, file: !1, producer: "clang version 24.0.0git", isOptimized: false, runtimeVersion: 0, emissionKind: FullDebug, globals: !2)
-!1 = !DIFile(filename: "/home/vlad/llvm/llvm-project/test.cpp", directory: "/home/vlad/llvm/build/native", checksumkind: CSK_MD5, checksum: "5f6c3fcbfde22533f80ccce6b56d3301")
+!1 = !DIFile(filename: "test.cpp", directory: "/")
 !2 = !{}
 !3 = !{i32 7, !"Dwarf Version", i32 5}
 !4 = !{i32 2, !"Debug Info Version", i32 3}
