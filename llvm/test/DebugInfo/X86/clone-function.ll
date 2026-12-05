@@ -152,7 +152,7 @@ attributes #2 = { mustprogress noinline optnone uwtable }
 attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable }
 
 !llvm.dbg.cu = !{!2}
-!llvm.module.flags = !{!51, !52, !53, !54, !55, !56, !57}
+!llvm.module.flags = !{!51, !52, !53}
 !llvm.ident = !{!58}
 
 !0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
