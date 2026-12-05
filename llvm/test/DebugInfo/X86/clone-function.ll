@@ -44,9 +44,6 @@
 ; }
 ; void bar() { foo(0); }
 
-; Inlined function:
-; CHECK: define dso_local void @_Z1fv({{.*}} !dbg ![[F_SP:[0-9]+]]
-
 ; Original function:
 ; CHECK: define {{.*}} void @_Z3fooi({{.*}} !dbg ![[FOO_SP_ORIG:[0-9]+]]
 ; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR:[0-9]+]],
@@ -58,7 +55,7 @@
 ; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP]],
 
 ; Inlined subprogram type should not be cloned, as well as type elements.
-; CHECK-DAG: ![[F_SP]] = distinct !DISubprogram(name: "f", {{.*}}, retainedNodes: ![[F_SP_RN:[0-9]+]])
+; CHECK-DAG: ![[F_SP:[0-9]+]] = distinct !DISubprogram(name: "f", {{.*}}, retainedNodes: ![[F_SP_RN:[0-9]+]])
 ; CHECK-DAG: ![[F_SP_RN]] = !{![[KEEP:[0-9]+]], ![[KEEP_VAR]], ![[PTR_TO_KEEP]]}
 ; CHECK-DAG: ![[KEEP]] = distinct !DICompositeType({{.*}}, name: "Keep", scope: ![[F_SP]], {{.*}}, elements: ![[KEEP_ELTS:[0-9]+]])
 ; CHECK-DAG: ![[KEEP_ELTS]] = !{![[KEEP_W:[0-9]+]], ![[KEEP_F:[0-9]+]]}
@@ -129,11 +126,6 @@
 
 target datalayout = "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128"
 target triple = "x86_64-unknown-linux-gnu"
-
-define dso_local void @_Z1fv() #0 !dbg !59 {
-entry:
-  ret void
-}
 
 define dso_local void @_Z3fooi(i32 noundef %x) #2 !dbg !11 {
 entry:
