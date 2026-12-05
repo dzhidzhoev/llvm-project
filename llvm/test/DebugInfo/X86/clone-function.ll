@@ -81,8 +81,8 @@
 ; variable elements, transitively:
 ; CHECK-DAG: ![[SL_ORIG]] = !DILocalVariable(name: "sl", scope: ![[FOO_SP_ORIG]], {{.*}}, type: ![[LOCAL_TYPE_ORIG]])
 ; CHECK-DAG: ![[SL_COPY]] = !DILocalVariable(name: "sl", scope: ![[FOO_SP_COPY]], {{.*}}, type: ![[LOCAL_TYPE_COPY]])
-; CHECK-DAG: ![[LOCAL_TYPE_ORIG]] = distinct !DICompositeType({{.*}}, name: "LocalType", scope: ![[FOO_SP_ORIG]], {{.*}}, elements: ![[LOCAL_TYPE_ELTS_ORIG:[0-9]+]],
-; CHECK-DAG: ![[LOCAL_TYPE_COPY]] = distinct !DICompositeType({{.*}}, name: "LocalType", scope: ![[FOO_SP_COPY]], {{.*}}, elements: ![[LOCAL_TYPE_ELTS_COPY:[0-9]+]],
+; CHECK-DAG: ![[LOCAL_TYPE_ORIG]] = distinct !DICompositeType({{.*}}, name: "LocalType", scope: ![[FOO_SP_ORIG]], {{.*}}, elements: ![[LOCAL_TYPE_ELTS_ORIG:[0-9]+]])
+; CHECK-DAG: ![[LOCAL_TYPE_COPY]] = distinct !DICompositeType({{.*}}, name: "LocalType", scope: ![[FOO_SP_COPY]], {{.*}}, elements: ![[LOCAL_TYPE_ELTS_COPY:[0-9]+]])
 ; CHECK-DAG: ![[LOCAL_TYPE_ELTS_ORIG]] = !{![[LOCAL_TYPE_INH_ORIG:[0-9]+]], ![[SN_ORIG:[0-9]+]], ![[LOCAL_F_ORIG:[0-9]+]], ![[BASE_F_ORIG:[0-9]+]]}
 ; CHECK-DAG: ![[LOCAL_TYPE_ELTS_COPY]] = !{![[LOCAL_TYPE_INH_COPY:[0-9]+]], ![[SN_COPY:[0-9]+]], ![[LOCAL_F_COPY:[0-9]+]], ![[BASE_F_COPY:[0-9]+]]}
 ; CHECK-DAG: ![[LOCAL_F_ORIG]] = !DISubprogram(name: "local_f", scope: ![[LOCAL_TYPE_ORIG]],
@@ -169,10 +169,10 @@ attributes #1 = { likely_module_local mustprogress noinline nounwind optnone uwt
 !10 = !{null, !11}
 !11 = !DIBasicType(name: "int", size: 32, encoding: DW_ATE_signed)
 !12 = !{!13, !16, !48, !49}
-!13 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "LocalType", scope: !7, file: !1, line: 17, size: 128, flags: DIFlagTypePassByReference | DIFlagNonTrivial, elements: !14, vtableHolder: !16)
+!13 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "LocalType", scope: !7, file: !1, line: 17, size: 128, flags: DIFlagTypePassByReference | DIFlagNonTrivial, elements: !14)
 !14 = !{!15, !28, !43, !47}
 !15 = !DIDerivedType(tag: DW_TAG_inheritance, scope: !13, baseType: !16, extraData: i32 0)
-!16 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "Base", scope: !7, file: !1, line: 13, size: 64, flags: DIFlagTypePassByReference | DIFlagNonTrivial, elements: !17, vtableHolder: !16)
+!16 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "Base", scope: !7, file: !1, line: 13, size: 64, flags: DIFlagTypePassByReference | DIFlagNonTrivial, elements: !17)
 !17 = !{}
 !23 = !DISubprogram(name: "base_f", scope: !16, file: !1, line: 14, type: !24, scopeLine: 14, containingType: !16, virtualIndex: 0, flags: DIFlagPrototyped, spFlags: DISPFlagPureVirtual | DISPFlagLocalToUnit)
 !24 = !DISubroutineType(types: !25)
