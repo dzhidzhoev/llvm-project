@@ -46,13 +46,11 @@
 
 ; Inlined function:
 ; CHECK: define dso_local void @_Z1fv({{.*}} !dbg ![[F_SP:[0-9]+]]
-; CHECK:    #dbg_declare(ptr %keep_var, ![[KEEP_VAR:[0-9]+]],
-; CHECK:    #dbg_declare(ptr %ptr_to_keep, ![[PTR_TO_KEEP:[0-9]+]],
 
 ; Original function:
 ; CHECK: define {{.*}} void @_Z3fooi({{.*}} !dbg ![[FOO_SP_ORIG:[0-9]+]]
-; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR]],
-; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP]],
+; CHECK:    #dbg_declare(ptr poison, ![[KEEP_VAR:[0-9]+]],
+; CHECK:    #dbg_declare(ptr {{.*}}, ![[PTR_TO_KEEP:[0-9]+]],
 ; CHECK:    #dbg_declare(ptr %sl, ![[SL_ORIG:[0-9]+]],
 ; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_ORIG:[0-9]+]],
 
@@ -63,15 +61,15 @@
 ; CHECK:    #dbg_declare(ptr %sl, ![[SL_COPY:[0-9]+]],
 ; CHECK:    #dbg_declare(ptr %ptr_to_cloned, ![[PTR_TO_CLONED_COPY:[0-9]+]],
 
-; Inlined function type should not be cloned, as well as type elements.
+; Inlined subprogram type should not be cloned, as well as type elements.
 ; CHECK-DAG: ![[F_SP]] = distinct !DISubprogram(name: "f", {{.*}}, retainedNodes: ![[F_SP_RN:[0-9]+]])
-; CHECK-DAG: ![[F_SP_RN]] = !{![[KEEP:[0-9]+]]}
+; CHECK-DAG: ![[F_SP_RN]] = !{![[KEEP:[0-9]+]], ![[KEEP_VAR]], ![[PTR_TO_KEEP]]}
 ; CHECK-DAG: ![[KEEP]] = distinct !DICompositeType({{.*}}, name: "Keep", scope: ![[F_SP]], {{.*}}, elements: ![[KEEP_ELTS:[0-9]+]])
 ; CHECK-DAG: ![[KEEP_ELTS]] = !{![[KEEP_W:[0-9]+]], ![[KEEP_F:[0-9]+]]}
 ; CHECK-DAG: ![[KEEP_W]] = !DIDerivedType(tag: DW_TAG_member, name: "w", scope: ![[KEEP]],
 ; CHECK-DAG: ![[KEEP_F]] = !DISubprogram(name: "keep_f", scope: ![[KEEP]],
 
-; Inlined function variable should not be cloned.
+; Inlined subprogram variable should not be cloned.
 ; CHECK-DAG: ![[KEEP_VAR]] = !DILocalVariable(name: "keep_var", scope: ![[F_SP]], {{.*}}, type: ![[KEEP]])
 
 ; Scopeless type derived from a local non-cloned type should not be cloned either.
@@ -154,16 +152,8 @@ target triple = "x86_64-unknown-linux-gnu"
 ; Function Attrs: alwaysinline mustprogress uwtable
 define dso_local void @_Z1fv() #0 !dbg !59 {
 entry:
-  %keep_var = alloca %struct.Keep, align 4
-  %ptr_to_keep = alloca ptr, align 8
-    #dbg_declare(ptr %keep_var, !70, !DIExpression(), !71)
-    #dbg_declare(ptr %ptr_to_keep, !72, !DIExpression(), !74)
-  store ptr null, ptr %ptr_to_keep, align 8, !dbg !74
-  call void @_Z8externalv(), !dbg !75
-  ret void, !dbg !76
+  ret void
 }
-
-declare void @_Z8externalv() #1
 
 ; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3fooi(i32 noundef %x) #2 !dbg !11 {
@@ -177,7 +167,6 @@ entry:
     #dbg_declare(ptr poison, !70, !DIExpression(), !79)
     #dbg_declare(ptr %ptr_to_keep.i, !72, !DIExpression(), !81)
   store ptr null, ptr %ptr_to_keep.i, align 8, !dbg !81
-  call void @_Z8externalv(), !dbg !82
     #dbg_declare(ptr %sl, !83, !DIExpression(), !84)
   call void @_ZZ3fooiEN9LocalTypeC2Ev(ptr noundef nonnull align 8 dereferenceable(12) %sl) #6, !dbg !84
     #dbg_declare(ptr %ptr_to_cloned, !85, !DIExpression(), !87)
@@ -277,8 +266,7 @@ declare void @llvm.trap() #4
 ; Function Attrs: nobuiltin nounwind
 declare void @_ZdlPvm(ptr allocptr noundef, i64 noundef) #5
 
-attributes #0 = { alwaysinline mustprogress uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
-attributes #1 = { "frame-pointer"="all" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
+attributes #0 = { alwaysinline mustprogress uwtable }
 attributes #2 = { mustprogress noinline optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwtable "frame-pointer"="all" "min-legal-vector-width"="0" "no-trapping-math"="true" "stack-protector-buffer-size"="8" "target-cpu"="x86-64" "target-features"="+cmov,+cx8,+fxsr,+mmx,+sse,+sse2,+x87" "tune-cpu"="generic" }
 attributes #4 = { cold noreturn nounwind memory(inaccessiblemem: write) }
@@ -352,7 +340,7 @@ attributes #7 = { builtin nounwind allockind("free") "alloc-family"="_Znwm" }
 !59 = distinct !DISubprogram(name: "f", linkageName: "_Z1fv", scope: !7, file: !7, line: 2, type: !60, scopeLine: 2, flags: DIFlagPrototyped, spFlags: DISPFlagDefinition, unit: !2, retainedNodes: !62)
 !60 = !DISubroutineType(types: !61)
 !61 = !{null}
-!62 = !{!63}
+!62 = !{!63, !70, !72}
 !63 = distinct !DICompositeType(tag: DW_TAG_structure_type, name: "Keep", scope: !59, file: !7, line: 3, size: 32, flags: DIFlagTypePassByValue, elements: !64)
 !64 = !{!65, !66}
 !65 = !DIDerivedType(tag: DW_TAG_member, name: "w", scope: !63, file: !7, line: 4, baseType: !14, size: 32)
