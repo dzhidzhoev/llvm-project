@@ -113,8 +113,8 @@ struct GlobalChangesIdentityPredicate {
     if (SPClonedWithinModule == nullptr)
       return true;
 
-    // Traverse the scope chain. If a type is cloned, clone types within its scope.
-    // Avoid cloning other types (scopes).
+    // Traverse the scope chain. If a type is cloned, clone types within its
+    // scope. Avoid cloning other types (scopes).
     while (Type) {
       DIScope *TypeScope = Type->getScope();
       if (!TypeScope) {
