@@ -153,7 +153,6 @@ attributes #3 = { likely_module_local mustprogress noinline nounwind optnone uwt
 
 !llvm.dbg.cu = !{!2}
 !llvm.module.flags = !{!51, !52, !53}
-!llvm.ident = !{!58}
 
 !0 = !DIGlobalVariableExpression(var: !1, expr: !DIExpression())
 !1 = distinct !DIGlobalVariable(name: "__clang_vtable", linkageName: "_ZTVZ3fooiE9LocalType", scope: !2, file: !7, type: !8, isLocal: true, isDefinition: true, declaration: !50, align: 64)
