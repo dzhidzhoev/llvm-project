@@ -117,7 +117,7 @@
 ; CHECK-DAG: ![[BASE_F_COPY]] = !DISubprogram(name: "base_f", scope: ![[LOCAL_TYPE_COPY]]
 ; CHECK-DAG: ![[BASE_F_DEF:[0-9]+]] = distinct !DISubprogram(name: "base_f", {{.*}}, scope: ![[LOCAL_TYPE_ORIG]],{{.*}}DISPFlagDefinition
 
-; Derived type which base type is cloned (pointer to LocalType::NestedType)
+; Derived type whose base type is cloned (pointer to LocalType::NestedType)
 ; should be cloned too (even though it is scopeless).
 ; CHECK-DAG: ![[PTR_TO_CLONED_ORIG]] = !DILocalVariable(name: "ptr_to_cloned", scope: ![[FOO_SP_ORIG]], {{.*}}, type: ![[PTR_TYPE_ORIG:[0-9]+]])
 ; CHECK-DAG: ![[PTR_TO_CLONED_COPY]] = !DILocalVariable(name: "ptr_to_cloned", scope: ![[FOO_SP_COPY]], {{.*}}, type: ![[PTR_TYPE_COPY:[0-9]+]])
