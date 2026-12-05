@@ -74,17 +74,16 @@ static void collectDebugInfoFromInstructions(const Function &F,
     DIFinder.processInstruction(*M, I);
 }
 
-struct GlobalChangesIdentityPredicate {
+class GlobalChangesIdentityPredicate {
+  DenseMap<const DIType *, bool> ShouldKeepScopedType;
   const DISubprogram *SPClonedWithinModule;
-  GlobalChangesIdentityPredicate(const DISubprogram *SPClonedWithinModule)
-      : SPClonedWithinModule(SPClonedWithinModule) {}
 
-  bool shouldKeepDefinitionSubprogram(const DISubprogram *SP) const {
+  bool shouldKeepDefinitionSubprogram(const DISubprogram *SP) {
     // Don't clone inlined subprograms.
     return SP != SPClonedWithinModule;
   }
 
-  bool shouldKeepDeclarationSubprogram(const DISubprogram *SP) const {
+  bool shouldKeepDeclarationSubprogram(const DISubprogram *SP) {
     // Verifier does not prohibit attaching a declaration DISubprogram to a
     // Function. The same checks applied to definitions are applied to
     // declarations.
@@ -98,39 +97,56 @@ struct GlobalChangesIdentityPredicate {
     return true;
   }
 
-  bool shouldKeepSubprogram(const DISubprogram *SP) const {
+  bool shouldKeepSubprogram(const DISubprogram *SP) {
     return SP->isDefinition() ? shouldKeepDefinitionSubprogram(SP)
                               : shouldKeepDeclarationSubprogram(SP);
   }
 
-  bool shouldKeepLocalScope(const DILocalScope *LScope) const {
+  bool shouldKeepLocalScope(const DILocalScope *LScope) {
     // If a subprogram isn't going to be cloned skip its lexical blocks as well.
     return shouldKeepSubprogram(LScope->getSubprogram());
   }
 
-  bool shouldKeepType(const DIType *Type) const {
-    // No need to clone types if subprograms are not cloned.
-    if (SPClonedWithinModule == nullptr)
-      return true;
-
+  bool checkTypeScope(const DIScope *Scope) {
+    // Clone types that are local to subprograms being cloned.
+    if (auto *LScope = dyn_cast<DILocalScope>(Scope))
+      return shouldKeepLocalScope(LScope);
     // Traverse the scope chain. If a type is cloned, clone types within its
-    // scope. Avoid cloning other types (scopes).
-    while (Type) {
-      DIScope *TypeScope = Type->getScope();
-      if (!TypeScope) {
-        // Scopeless types may be derived from local types (e.g. pointers to
-        // local types). They may need cloning.
-        return !isa<DIDerivedType>(Type);
-      }
-      // Clone types that are local to subprograms being cloned.
-      if (auto *LScope = dyn_cast<DILocalScope>(TypeScope))
-        return shouldKeepLocalScope(LScope);
-      Type = dyn_cast<DIType>(TypeScope);
-    }
+    // scope. Avoid cloning other types.
+    if (auto *TypeScope = dyn_cast<DIType>(Scope))
+      return checkAndCacheType(TypeScope);
     return true;
   }
 
-  bool operator()(const Metadata *MD) const {
+  bool checkAndCacheType(const DIType *Type) {
+    DIScope *Scope = Type->getScope();
+    if (!Scope) {
+      // Scopeless types may be derived from local types (e.g. pointers to
+      // local types). They may need cloning.
+      return !isa<DIDerivedType>(Type);
+    }
+
+    if (auto It = ShouldKeepScopedType.find(Type);
+        It != ShouldKeepScopedType.end())
+      return It->second;
+
+    bool Result = checkTypeScope(Scope);
+    ShouldKeepScopedType[Type] = Result;
+    return Result;
+  }
+
+  bool shouldKeepType(const DIType *Type) {
+    // No need to clone types if subprograms are not cloned.
+    if (SPClonedWithinModule == nullptr)
+      return true;
+    return checkAndCacheType(Type);
+  }
+
+public:
+  GlobalChangesIdentityPredicate(const DISubprogram *SPClonedWithinModule)
+      : SPClonedWithinModule(SPClonedWithinModule) {}
+
+  bool operator()(const Metadata *MD) {
     // Avoid cloning compile units.
     if (isa<DICompileUnit>(MD))
       return true;
