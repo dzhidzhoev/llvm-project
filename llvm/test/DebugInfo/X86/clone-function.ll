@@ -134,20 +134,20 @@ entry:
   store i32 %x, ptr %x.addr, align 4
     #dbg_declare(ptr poison, !51, !DIExpression(), !65)
     #dbg_declare(ptr poison, !63, !DIExpression(), !67)
-  ret void, !dbg !68
+  ret void
 }
 
 ; Function Attrs: mustprogress noinline optnone uwtable
 define dso_local void @_Z3barv() #0 !dbg !69 {
 entry:
   call void @_Z3fooi(i32 noundef 0), !dbg !70
-  ret void, !dbg !71
+  ret void
 }
 
 ; Function Attrs: likely_module_local mustprogress noinline nounwind optnone uwtable
 define internal void @_ZZ3fooiEN9LocalType6base_fEv(ptr noundef nonnull align 8 dereferenceable(12) %this) unnamed_addr #1 align 2 !dbg !72 {
 entry:
-  ret void, !dbg !73
+  ret void
 }
 
 attributes #0 = { mustprogress noinline optnone uwtable }
