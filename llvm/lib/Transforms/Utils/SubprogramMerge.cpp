@@ -40,7 +40,7 @@ PreservedAnalyses SubprogramMergePass::run(Module &M,
     }
 
     for (DISubprogram *SP : Finder.subprograms())
-      if (SP->isDefinition() && SP->getRawLinkageName() && !IsFunctionAttached(SP))
+      if (SP->isDefinition() && SP->getRawLinkageName() && !SP->isLocalToUnit() && !IsFunctionAttached(SP))
         InlinedOutSPMap[{SP->getRawLinkageName(), SP->getKeyInstructionsEnabled()}].insert(SP);
   }
 
