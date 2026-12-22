@@ -16,8 +16,7 @@
 #include "llvm/IR/PassManager.h"
 
 namespace llvm {
-class SubprogramMergePass
-    : public PassInfoMixin<SubprogramMergePass> {
+class SubprogramMergePass : public OptionalPassInfoMixin<SubprogramMergePass> {
 public:
   PreservedAnalyses run(Module &M, ModuleAnalysisManager &AM);
 };

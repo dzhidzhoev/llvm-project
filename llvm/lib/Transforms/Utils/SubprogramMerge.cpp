@@ -23,9 +23,9 @@ static unsigned GetArg(const Metadata *N) {
 
 PreservedAnalyses SubprogramMergePass::run(Module &M,
                                                   ModuleAnalysisManager &AM) {
-  LexicalScopes LScopes;
-  auto IsFunctionAttached = [&LScopes](const DISubprogram *SP) {
-    return !!LScopes.getFunction(SP);
+  SmallPtrSet<DISubprogram *, 8> AttachedFunctions;
+  auto IsFunctionAttached = [&AttachedFunctions](DISubprogram *SP) {
+    return AttachedFunctions.contains(SP);
   };
 
   DenseMap<PointerIntPair<MDString *, 1, bool>, SetVector<DISubprogram *>> InlinedOutSPMap;
@@ -34,10 +34,13 @@ PreservedAnalyses SubprogramMergePass::run(Module &M,
 
     // TODO should we process only functions to reduce memory usage?
     Finder.processModule(M);
-    LScopes.initialize(M);
+    for (Function &F : M) {
+      if (F.getSubprogram())
+        AttachedFunctions.insert(F.getSubprogram());
+    }
 
     for (DISubprogram *SP : Finder.subprograms())
-      if (SP->isDefinition() && SP->getRawLinkageName() && !LScopes.getFunction(SP))
+      if (SP->isDefinition() && SP->getRawLinkageName() && !IsFunctionAttached(SP))
         InlinedOutSPMap[{SP->getRawLinkageName(), SP->getKeyInstructionsEnabled()}].insert(SP);
   }
 
@@ -48,7 +51,7 @@ PreservedAnalyses SubprogramMergePass::run(Module &M,
       continue;
 
     DISubprogram *Target = *Fs.begin();
-    auto I = std::find_if(Fs.begin(), Fs.end(), IsFunctionAttached);
+    auto *I = std::find_if(Fs.begin(), Fs.end(), IsFunctionAttached);
     if (I != Fs.end())
       Target = *I;
     TargetSPs.push_back(Target);
