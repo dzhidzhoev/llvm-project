@@ -164,8 +164,15 @@
 ; CHECK-O1-NEXT: Running pass: CoroConditionalWrapper
 ; CHECK-O23-NEXT: Running pass: CoroCleanupPass
 ; CHECK-O-NEXT: Running pass: AllocTokenPass
+; CHECK-O23-NEXT: Running pass: SubprogramMergePass
+; CHECK-O23-NEXT: Invalidating analysis: InnerAnalysisManagerProxy<FunctionAnalysisManager, Module>
+; CHECK-O23-NEXT: Invalidating analysis: LazyCallGraphAnalysis
+; CHECK-O23-NEXT: Invalidating analysis: InnerAnalysisManagerProxy<CGSCCAnalysisManager, Module>
+; CHECK-O23-NEXT: Invalidating analysis: CallGraphAnalysis
 ; CHECK-EP-NEXT: Running pass: NoOpModulePass
+; CHECK-O23-NEXT: Running analysis: InnerAnalysisManagerProxy<FunctionAnalysisManager, Module>
 ; CHECK-O-NEXT: Running pass: AnnotationRemarksPass on foo
+; CHECK-O23-NEXT: Running analysis: TargetLibraryAnalysis on foo
 ; CHECK-O-NEXT: Running pass: PrintModulePass
 
 ; Make sure we get the IR back out without changes when we print the module.
